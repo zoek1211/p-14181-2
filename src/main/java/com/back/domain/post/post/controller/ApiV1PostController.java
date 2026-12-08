@@ -59,7 +59,7 @@ public class ApiV1PostController {
 
         Post post = postService.findById(id).get();
 
-        if (actor.getId() != post.getAuthor().getId())
+        if (!actor.equals(post.getAuthor()))
             throw new ServiceException("403-1", "글 수정 권한이 없습니다.");
 
         postService.delete(post);
@@ -120,7 +120,7 @@ public class ApiV1PostController {
 
         Post post = postService.findById(id).get();
 
-        if (actor.getId() != post.getAuthor().getId())
+        if (!actor.equals(post.getAuthor()))
             throw new ServiceException("403-1", "글 수정 권한이 없습니다.");
 
         postService.modify(post, reqBody.title, reqBody.content);
