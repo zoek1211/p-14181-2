@@ -36,7 +36,6 @@ public class BaseInitData {
         if (memberService.count() > 0) return;
 
         Member memberSystem = memberService.join("system", "1234", "시스템");
-        memberSystem.modifyApiKey(memberSystem.getUsername());
         if (AppConfig.isNotProd()) memberSystem.modifyApiKey(memberSystem.getUsername());
 
         Member memberAdmin = memberService.join("admin", "1234", "관리자");
