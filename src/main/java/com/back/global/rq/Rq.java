@@ -87,7 +87,7 @@ public class Rq {
         if (value == null) value = "";
 
         if (value.isBlank()) {
-            req.removeAttribute(name);
+            resp.setHeader(name, "");
         } else {
             resp.setHeader(name, value);
         }
